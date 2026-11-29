@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EscolaAcolhe | Observatório de acolhimento escolar</title>
+<style>
+:root{--bg:#09131d;--panel:#102131;--panel2:#172d3d;--line:#ffffff14;--text:#edf7f6;--muted:#9bb1b8;--accent:#68e0bd;--blue:#76b9e8;--gold:#f2c879;--red:#f08f91;--shadow:0 18px 55px #0005;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 78% 0%,#174052 0,transparent 30%),var(--bg);color:var(--text);font:14px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 17px;background:#08121beF;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#08202a;font-weight:950;font-size:19px;box-shadow:0 8px 25px #68e0bd30}.brand strong{display:block;letter-spacing:.1em;font-size:14px}.brand small{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.nav-label{font-size:10px;color:#6f8b98;text-transform:uppercase;letter-spacing:.16em;font-weight:800;padding:12px 11px 6px}nav{overflow:auto}.nav-btn{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;margin:3px 0;border:1px solid transparent;border-radius:11px;background:transparent;color:#b2c5ca;text-align:left;transition:.2s;font-size:13px}.nav-btn:hover{background:#ffffff0b;color:#fff}.nav-btn.active{background:linear-gradient(90deg,#68e0bd20,#76b9e812);border-color:#68e0bd40;color:var(--accent)}.ico{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;padding:14px 10px 4px;border-top:1px solid var(--line);font-size:10px;color:#6f8994}
+.main{min-width:0;width:100%;max-width:1500px;margin:auto;padding:25px clamp(18px,4vw,55px) 65px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text)}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#ffffff08;color:#c4d4d7;padding:6px 10px;border-radius:999px;font-size:10px}.action{border:1px solid #68e0bd50;background:#68e0bd14;color:var(--accent);padding:8px 12px;border-radius:10px;font-weight:750;font-size:11px}.action:hover{background:#68e0bd25}.mobile-menu{display:none}
+.view{display:none;animation:enter .25s ease}.view.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:25px;padding:clamp(26px,5vw,52px);background:linear-gradient(120deg,#123a3d,#173449 55%,#17283d);box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #68e0bd25;border-radius:50%;right:-100px;top:-145px;box-shadow:0 0 0 35px #68e0bd0c,0 0 0 75px #68e0bd08}
+.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:850}h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.05em;margin:13px 0 16px;max-width:760px}h1 span{color:var(--accent)}.hero p{max-width:700px;color:#c0d1d4;font-size:15px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.hero-meta span{padding:7px 10px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff09;color:#d7e5e6;font-size:11px}.hero-art{position:absolute;right:7%;bottom:9%;font-size:clamp(75px,13vw,145px);opacity:.13}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 15px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(180deg,#14293a,#102131);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 8px 28px #0002}.card h3{font-size:14px;margin:0 0 7px}.card p{color:var(--muted);font-size:12px;margin:0 0 10px}.metric{grid-column:span 3}.metric small{color:var(--muted)}.number{font-size:30px;font-weight:850;letter-spacing:-.04em;color:var(--accent);margin:4px 0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+h2.page-title{font-size:32px;letter-spacing:-.04em;margin:2px 0 6px}.lead{color:var(--muted);max-width:850px;margin:0 0 23px;font-size:13px}.sub{font-size:16px;margin:0 0 10px}.prose p{color:#bdcdd1}.callout{border-left:3px solid var(--accent);background:#68e0bd0d;padding:13px 16px;border-radius:0 12px 12px 0;color:#c5d8da;font-size:12px;margin:15px 0}.callout strong{color:var(--accent)}
+.clean{list-style:none;padding:0;margin:0}.clean li{padding:8px 0 8px 21px;position:relative;color:#c1d0d3;border-bottom:1px solid #ffffff0b;font-size:12px}.clean li:before{content:"↗";position:absolute;left:0;color:var(--accent)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:570px;font-size:11px}th{text-align:left;color:#9db2b9;text-transform:uppercase;letter-spacing:.08em;font-size:9px;background:#ffffff08}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}td{color:#c4d3d6}tr:last-child td{border-bottom:0}td:first-child{color:var(--accent);font-weight:800;white-space:nowrap}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:9px;background:#76b9e81a;color:#a9d5f4;border:1px solid #76b9e83d}.tag.green{background:#68e0bd16;color:var(--accent);border-color:#68e0bd35}.tag.gold{background:#f2c87916;color:var(--gold);border-color:#f2c87935}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:#ffffff06;color:#afc1c5;padding:8px 11px;border-radius:9px;font-size:11px}.tab.active{background:#68e0bd18;color:var(--accent);border-color:#68e0bd50}.tab-panel{display:none}.tab-panel.active{display:block}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.step{flex:1;min-width:130px;background:#ffffff07;border:1px solid var(--line);border-radius:12px;padding:12px}.step b{display:block;color:var(--accent);font-size:10px;margin-bottom:5px}.step span{font-size:11px;color:#c2d0d4}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#c9d8da;font-weight:700}.field input,.field select,.field textarea,.search{width:100%;padding:10px 11px;border-radius:10px;border:1px solid #ffffff1a;background:#0b1b29;color:#eff8f7;outline:none;font-size:12px}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#68e0bd88}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{display:flex;align-items:flex-start;gap:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#ffffff05;color:#c3d3d6;font-size:11px}.check input{accent-color:#68e0bd;margin-top:3px}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.primary{background:var(--accent);color:#08231f;border:0;padding:10px 15px;border-radius:10px;font-weight:850;font-size:12px}.secondary{background:#ffffff0a;border:1px solid var(--line);color:#c6d5d7;padding:9px 13px;border-radius:10px;font-size:12px}
+.notice{padding:11px 13px;border-radius:11px;background:#f2c87912;border:1px solid #f2c87935;color:#f0dba9;font-size:11px;margin:12px 0}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #ffffff25;border-radius:12px;font-size:12px}
+.bar-row{display:grid;grid-template-columns:125px 1fr 35px;gap:10px;align-items:center;margin:10px 0;font-size:11px;color:#c5d3d6}.bar{height:9px;border-radius:20px;background:#ffffff12;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:20px}
+.question{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#ffffff04;overflow:hidden}.q-btn{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;background:transparent;color:#e5efef;padding:13px 15px;font-weight:650;font-size:12px}.q-btn span:last-child{color:var(--accent);font-size:17px}.answer{display:none;padding:0 15px 14px;color:var(--muted);font-size:11px}.question.open .answer{display:block}
+.footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:#718b94;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;left:-285px;width:268px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.metric,.span-3{grid-column:span 6}.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}}
+@media(max-width:520px){.metric,.span-3{grid-column:span 12}.topbar{align-items:flex-start}.hero{padding:24px}.hero-art{right:0}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.check-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:95px 1fr 25px}}
+@media print{.sidebar,.topbar,.action,.mobile-menu,.form-actions,.tabs{display:none!important}.layout{display:block}.main{padding:0}.view{display:block!important;page-break-after:always}.card,.hero{break-inside:avoid;background:#fff;color:#111;box-shadow:none;border:1px solid #ddd}.card p,.prose p,td,.clean li{color:#333}body{background:#fff;color:#111}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">A</div><div><strong>ESCOLA ACOLHE</strong><small>OBSERVATÓRIO ESCOLAR</small></div></div>
+ <div class="nav-label">Navegação</div><nav>
+  <button class="nav-btn active" data-view="inicio"><span class="ico">⌂</span>Visão geral</button>
+  <button class="nav-btn" data-view="registrar"><span class="ico">＋</span>Novo registro</button>
+  <button class="nav-btn" data-view="registros"><span class="ico">▤</span>Registros de observação</button>
+  <button class="nav-btn" data-view="painel"><span class="ico">▥</span>Painel de indicadores</button>
+  <div class="nav-label">Projeto</div>
+  <button class="nav-btn" data-view="sobre"><span class="ico">◈</span>Sobre o projeto</button>
+  <button class="nav-btn" data-view="fluxo"><span class="ico">⇢</span>Fluxo de utilização</button>
+  <button class="nav-btn" data-view="privacidade"><span class="ico">◇</span>Privacidade e limites</button>
+ </nav>
+ <div class="side-bottom">PROTÓTIPO ACADÊMICO · VERSÃO 1.0<br>FAETERJ-RIO · 2026<br>Dados salvos somente neste navegador.</div>
+</aside>
+<main class="main">
+ <div class="topbar"><div style="display:flex;gap:9px;align-items:center"><button class="action mobile-menu" id="menuBtn">☰</button><div class="crumb">EscolaAcolhe / <b id="crumb">Visão geral</b></div></div><div class="top-actions"><span class="pill">● Protótipo local · sem hospedagem</span><button class="action" onclick="window.print()">Imprimir / PDF ↗</button></div></div>
+ <section class="view active" id="inicio">
+  <div class="hero"><div class="eyebrow">Tecnologia a serviço do acolhimento</div><h1>Observar para<br><span>acolher melhor.</span></h1><p>Uma ferramenta de apoio à equipe escolar para organizar observações, acompanhar sinais de atenção e visualizar informações que podem orientar conversas e ações de cuidado.</p><div class="hero-meta"><span>Projeto acadêmico · ADS</span><span>Lucas Pessoa</span><span>Leticia Rezende</span><span>Natasha da Silva</span></div><div class="hero-art">♡</div></div>
+  <div class="section-head"><div><h2>Painel de acompanhamento</h2><p>Resumo dos registros inseridos neste navegador.</p></div></div>
+  <div class="grid">
+   <div class="card metric"><small>Registros armazenados</small><div class="number" id="mTotal">0</div><p>Observações registradas no protótipo.</p></div>
+   <div class="card metric"><small>Em avaliação</small><div class="number" id="mReview">0</div><p>Registros marcados para análise da equipe.</p></div>
+   <div class="card metric"><small>Turmas contempladas</small><div class="number" id="mClasses">0</div><p>Turmas distintas com registros.</p></div>
+   <div class="card metric"><small>Categorias observadas</small><div class="number" id="mCategories">0</div><p>Tipos de sinais selecionados.</p></div>
+   <div class="card span-8 prose"><h3>Por que o EscolaAcolhe?</h3><p>Informações importantes sobre o cotidiano dos estudantes podem ficar dispersas entre anotações e conversas. O EscolaAcolhe propõe organizar observações escolares em um fluxo simples, com indicadores agregados que apoiem o acompanhamento pedagógico.</p><div class="callout"><strong>Princípio central:</strong> o sistema registra situações observáveis. Não realiza diagnóstico psicológico ou psiquiátrico e não substitui profissionais de saúde.</div></div>
+   <div class="card span-4"><h3>Comece por aqui</h3><ul class="clean"><li>Cadastre uma observação fictícia para testar o formulário.</li><li>Consulte os registros salvos localmente.</li><li>Explore o painel e os indicadores agregados.</li><li>Use o botão de impressão para apresentar o protótipo.</li></ul><div class="form-actions"><button class="primary" onclick="showView('registrar')">＋ Novo registro</button></div></div>
+  </div>
+  <div class="notice">Demonstração acadêmica: utilize somente dados fictícios. Não insira nomes, diagnósticos, relatos íntimos ou informações reais de estudantes.</div>
+ </section>
+ <section class="view" id="registrar">
+  <h2 class="page-title">Novo registro de observação</h2><p class="lead">Formulário destinado a profissionais autorizados da equipe escolar. Descreva fatos observáveis, sem formular hipóteses clínicas.</p>
+  <div class="card">
+   <form id="recordForm">
+    <div class="form-grid">
+     <div class="field"><label for="turma">Turma *</label><select id="turma" required><option value="">Selecione a turma</option><option>601</option><option>602</option><option>701</option><option>702</option><option>801</option><option>802</option><option>901</option><option>902</option><option>Outra / não informada</option></select></div>
+     <div class="field"><label for="turno">Turno *</label><select id="turno" required><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div>
+     <div class="field"><label for="duracao">Há quanto tempo a situação é observada?</label><select id="duracao"><option>Até 1 semana</option><option>De 2 a 4 semanas</option><option>Mais de 1 mês</option><option>Não é possível avaliar</option></select></div>
+     <div class="field"><label for="frequencia">A frequência parece ter aumentado?</label><select id="frequencia"><option>Não é possível avaliar</option><option>Sim</option><option>Não</option></select></div>
+     <div class="field full"><label>Situações observáveis *</label><div class="check-grid">
+      <label class="check"><input type="checkbox" name="sinais" value="Isolamento ou redução da interação"> Isolamento ou redução da interação</label>
+      <label class="check"><input type="checkbox" name="sinais" value="Faltas recorrentes"> Faltas recorrentes</label>
+      <label class="check"><input type="checkbox" name="sinais" value="Bullying ou conflitos recorrentes"> Bullying ou conflitos recorrentes</label>
+      <label class="check"><input type="checkbox" name="sinais" value="Mudança comportamental observável"> Mudança comportamental observável</label>
+      <label class="check"><input type="checkbox" name="sinais" value="Queda de rendimento escolar"> Queda de rendimento escolar</label>
+      <label class="check"><input type="checkbox" name="sinais" value="Dificuldade de participação"> Dificuldade de participação</label>
+     </div></div>
+     <div class="field full"><label for="observacao">Observação complementar (opcional)</label><textarea id="observacao" maxlength="350" placeholder="Descreva brevemente o que foi observado, sem nomes ou interpretações clínicas."></textarea></div>
+     <div class="field"><label for="encaminhamento">A equipe considera necessária uma avaliação?</label><select id="encaminhamento"><option>Em análise</option><option>Sim</option><option>Não</option></select></div>
+     <div class="field"><label for="data">Data do registro *</label><input type="date" id="data" required></div>
+    </div>
+    <div class="form-actions"><button class="primary" type="submit">Salvar observação</button><button class="secondary" type="reset">Limpar formulário</button></div>
+   </form>
+   <div id="formMessage" aria-live="polite"></div>
+  </div>
+  <div class="notice">O protótipo não identifica estudantes individualmente. Em uma implantação real, a instituição deverá definir responsabilidades, permissões, base legal, retenção e medidas de segurança antes de tratar dados pessoais.</div>
+ </section>
+ <section class="view" id="registros">
+  <h2 class="page-title">Registros de observação</h2><p class="lead">Lista local dos registros inseridos durante a demonstração. Os dados permanecem no armazenamento deste navegador.</p>
+  <div class="card"><div class="top-actions" style="justify-content:space-between;margin-bottom:12px"><input class="search" id="filterRecords" placeholder="Filtrar por turma, turno ou categoria…"><button class="secondary" id="clearRecords">Apagar todos os registros</button></div><div id="recordsList"></div></div>
+ </section>
+ <section class="view" id="painel">
+  <h2 class="page-title">Painel de indicadores</h2><p class="lead">Visualização agregada dos registros locais. Os números representam observações registradas, não prevalência de transtornos mentais.</p>
+  <div class="grid">
+   <div class="card span-6"><h3>Registros por categoria</h3><div id="categoryBars"></div></div>
+   <div class="card span-6"><h3>Distribuição por turno</h3><div id="shiftBars"></div></div>
+   <div class="card span-12"><h3>Registros por turma</h3><div id="classBars"></div></div>
+  </div>
+  <div class="notice">As contagens são ilustrativas e dependem exclusivamente dos dados inseridos neste navegador. Amostras pequenas podem permitir identificação indireta; por isso, painéis reais devem aplicar regras de agregação e supressão de grupos pequenos.</div>
+ </section>
+ <section class="view" id="sobre">
+  <h2 class="page-title">Sobre o projeto</h2><p class="lead">EscolaAcolhe — Ferramenta de Mapeamento de Sinais de Sofrimento Psíquico e Evasão em Escolas Públicas.</p>
+  <div class="grid">
+   <div class="card span-6 prose"><h3 class="sub">Objetivo</h3><p>Propor um MVP simples para apoiar a equipe escolar no registro estruturado de situações observáveis e na visualização de padrões por turma, turno e período.</p></div>
+   <div class="card span-6 prose"><h3 class="sub">Público usuário</h3><p>Profissionais autorizados da equipe pedagógica e gestores escolares, respeitando perfis de acesso definidos pela instituição.</p></div>
+   <div class="card span-12"><h3 class="sub">Integrantes</h3><div class="hero-meta"><span>Lucas Pessoa</span><span>Leticia Rezende</span><span>Natasha da Silva</span></div><p style="margin-top:14px">Orientador: Prof. Ricardo Marciano · FAETERJ-Rio · 2026</p></div>
+   <div class="card span-12"><h3 class="sub">Tecnologia do protótipo</h3><p>HTML, CSS e JavaScript em um único arquivo. O navegador armazena os dados localmente com localStorage. Não há servidor, hospedagem, login real ou banco de dados compartilhado. A proposta é demonstrar a navegação e as funcionalidades centrais de maneira simples.</p></div>
+  </div>
+ </section>
+ <section class="view" id="fluxo">
+  <h2 class="page-title">Fluxo de utilização</h2><p class="lead">Etapas principais previstas para o MVP demonstrativo.</p>
+  <div class="card"><div class="flow"><div class="step"><b>01 · Acesso</b><span>Profissional autorizado abre o protótipo local.</span></div><div class="step">→</div><div class="step"><b>02 · Registro</b><span>Seleciona turma, turno e situações observáveis.</span></div><div class="step">→</div><div class="step"><b>03 · Validação</b><span>O formulário verifica os campos obrigatórios.</span></div><div class="step">→</div><div class="step"><b>04 · Armazenamento</b><span>O navegador salva o registro localmente.</span></div><div class="step">→</div><div class="step"><b>05 · Indicadores</b><span>O painel consolida contagens agregadas.</span></div></div></div>
+  <div class="callout"><strong>Limite da versão:</strong> os dados não são sincronizados entre computadores. Para uso multiusuário real, seria necessário desenvolver backend, banco de dados centralizado, autenticação e controles de segurança.</div>
+ </section>
+ <section class="view" id="privacidade">
+  <h2 class="page-title">Privacidade, ética e limites</h2><p class="lead">O propósito do sistema é apoiar a organização da informação escolar, sem substituir avaliação ou atendimento profissional.</p>
+  <div class="grid">
+   <div class="card span-6"><h3>O que o protótipo faz</h3><ul class="clean"><li>Registra situações observáveis de forma estruturada.</li><li>Organiza registros por turma, turno e data.</li><li>Apresenta contagens e distribuições agregadas.</li><li>Permite demonstrar o fluxo sem servidor externo.</li></ul></div>
+   <div class="card span-6"><h3>O que o protótipo não faz</h3><ul class="clean"><li>Não diagnostica transtornos mentais.</li><li>Não calcula risco clínico individual.</li><li>Não encaminha automaticamente estudantes a serviços de saúde.</li><li>Não é prontuário nem substitui profissionais especializados.</li></ul></div>
+   <div class="card span-12"><h3>Cuidados para uma futura implantação</h3><p>Antes de qualquer uso com dados reais, a instituição deverá definir finalidade e base legal, avaliar o melhor interesse de crianças e adolescentes, limitar o acesso, minimizar os dados coletados, estabelecer prazos de retenção e descarte, proteger backups e avaliar riscos de reidentificação. O protótipo deve ser demonstrado com dados fictícios.</p><span class="tag gold">Demonstração acadêmica — não usar com dados reais</span></div>
+  </div>
+ </section>
+ <div class="footer"><span>ESCOLA ACOLHE · PROJETO ACADÊMICO FAETERJ-RIO</span><span>Protótipo local · Não requer hospedagem</span></div>
+</main></div>
+<script>
+const nav=[...document.querySelectorAll('.nav-btn')],views=[...document.querySelectorAll('.view')];
+function showView(id){views.forEach(v=>v.classList.toggle('active',v.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.view===id));let a=nav.find(b=>b.dataset.view===id);document.getElementById('crumb').textContent=a?a.textContent.trim():'Projeto';document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='painel'||id==='registros'||id==='inicio')renderAll()}
+nav.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+const KEY='escolaacolhe_demo_records_v1';
+const getRecords=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+const saveRecords=r=>localStorage.setItem(KEY,JSON.stringify(r));
+document.getElementById('data').value=new Date().toISOString().slice(0,10);
+document.getElementById('recordForm').addEventListener('submit',e=>{
+ e.preventDefault();const sinais=[...document.querySelectorAll('input[name="sinais"]:checked')].map(x=>x.value);
+ const msg=document.getElementById('formMessage');if(!sinais.length){msg.innerHTML='<div class="notice">Selecione ao menos uma situação observável.</div>';return}
+ const rec={id:Date.now(),turma:document.getElementById('turma').value,turno:document.getElementById('turno').value,duracao:document.getElementById('duracao').value,frequencia:document.getElementById('frequencia').value,sinais,observacao:document.getElementById('observacao').value.trim(),encaminhamento:document.getElementById('encaminhamento').value,data:document.getElementById('data').value};
+ const all=getRecords();all.push(rec);saveRecords(all);e.target.reset();document.getElementById('data').value=new Date().toISOString().slice(0,10);msg.innerHTML='<div class="callout"><strong>Registro salvo!</strong> A observação foi armazenada neste navegador.</div>';renderAll();
+});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderList(){const root=document.getElementById('recordsList'),term=(document.getElementById('filterRecords').value||'').toLocaleLowerCase('pt-BR');const rows=getRecords().filter(r=>(r.turma+' '+r.turno+' '+r.sinais.join(' ')).toLocaleLowerCase('pt-BR').includes(term));if(!rows.length){root.innerHTML='<div class="empty">Nenhum registro encontrado. Cadastre uma observação fictícia para testar.</div>';return}
+ root.innerHTML='<div class="table-wrap"><table><thead><tr><th>Data</th><th>Turma / turno</th><th>Situações observadas</th><th>Avaliação</th><th>Ação</th></tr></thead><tbody>'+rows.sort((a,b)=>b.id-a.id).map(r=>`<tr><td>${esc(r.data)}</td><td>${esc(r.turma)} · ${esc(r.turno)}</td><td>${r.sinais.map(esc).join(', ')}</td><td>${esc(r.encaminhamento)}</td><td><button class="secondary" onclick="deleteRecord(${r.id})">Excluir</button></td></tr>`).join('')+'</tbody></table></div>'}
+function deleteRecord(id){saveRecords(getRecords().filter(r=>r.id!==id));renderAll()}
+function bars(id,counts){const root=document.getElementById(id),entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...entries.map(x=>x[1]));if(!entries.length){root.innerHTML='<div class="empty">Sem dados para exibir.</div>';return}root.innerHTML=entries.map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><b>${v}</b></div>`).join('')}
+function renderAll(){const r=getRecords(),classes=new Set(r.map(x=>x.turma)),cats=new Set(r.flatMap(x=>x.sinais));document.getElementById('mTotal').textContent=r.length;document.getElementById('mReview').textContent=r.filter(x=>x.encaminhamento==='Sim'||x.encaminhamento==='Em análise').length;document.getElementById('mClasses').textContent=classes.size;document.getElementById('mCategories').textContent=cats.size;
+ const cc={},sc={},tc={};r.forEach(x=>{x.sinais.forEach(s=>cc[s]=(cc[s]||0)+1);sc[x.turno]=(sc[x.turno]||0)+1;tc[x.turma]=(tc[x.turma]||0)+1});bars('categoryBars',cc);bars('shiftBars',sc);bars('classBars',tc);renderList()}
+document.getElementById('filterRecords').addEventListener('input',renderList);
+document.getElementById('clearRecords').addEventListener('click',()=>{if(confirm('Apagar todos os registros deste navegador?')){saveRecords([]);renderAll()}});
+document.querySelectorAll('.q-btn').forEach(b=>b.addEventListener('click',()=>b.closest('.question').classList.toggle('open')));
+renderAll();
+</script></body></html>
